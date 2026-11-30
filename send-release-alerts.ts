@@ -30,6 +30,21 @@
 // where. A device that has not reported a country yet gets no streaming
 // alerts; it reports one the next time the profile page is opened on it.
 //
+// People and studios: a heart on a person or studio page (added 30 Nov
+// 2026) also brings a notification on the day they have a new film or a
+// new series out -- any credit the catalogue keeps for a person (cast,
+// directing, creating a series), production company or network for a
+// studio. liked_maker_release_titles() returns the candidates and the
+// date is checked with TMDB like any other. A new series only, not a new
+// season: credits are per series, so they cannot say who is in a later
+// one, and liking the series covers that. Liked before the day it came
+// out, like everything else here. A title the person has saved already
+// is left to its own alert, which says which list it is on; otherwise
+// one notification per title names everyone behind it ("Directed by
+// Greta Gerwig, with Margot Robbie."). The people and studios someone
+// likes are listed on their profile page, and the one switch there
+// covers them too.
+//
 // Each alert is recorded in release_alerts_sent before it goes out, so a
 // second run on the same day sends nothing twice. If every device of that
 // person fails for a reason that may pass, the record is removed again
@@ -103,7 +118,8 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
       label: 'database',
       retryOn: GATEWAY_STATUSES,
       // Read-only (STABLE) functions this job calls; nothing else it calls is sent twice.
-      repeatRpc: (name) => ['release_alert_titles', 'streaming_alert_titles'].includes(name),
+      repeatRpc: (name) =>
+        ['release_alert_titles', 'streaming_alert_titles', 'liked_maker_release_titles'].includes(name),
     }),
   },
 });
@@ -278,6 +294,49 @@ async function fetchStreaming(since: string): Promise<StreamingRow[]> {
   return out;
 }
 
+// How someone liked is credited on a title: the strongest of a person's
+// credits on it, or 'studio' for a production company or network.
+type Role = 'director' | 'creator' | 'cast' | 'studio';
+
+interface Via {
+  name: string;
+  role: Role;
+}
+
+// One row per person, title, and liked person or studio behind it.
+interface MakerRow {
+  user_id: string;
+  media: 'movie' | 'tv';
+  item_id: string;
+  tmdb_id: number;
+  slug: string | null;
+  title: string;
+  backdrop_url: string | null;
+  liked_at: string;
+  via_kind: 'person' | 'studio';
+  via_name: string;
+  via_role: Role;
+}
+
+async function fetchMakerCandidates(since: string): Promise<MakerRow[]> {
+  const out: MakerRow[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .rpc('liked_maker_release_titles', { p_since: since })
+      .order('user_id', { ascending: true })
+      .order('media', { ascending: true })
+      .order('item_id', { ascending: true })
+      .order('via_kind', { ascending: true })
+      .order('via_name', { ascending: true })
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw error;
+    const page = (data ?? []) as MakerRow[];
+    out.push(...page);
+    if (page.length < PAGE_SIZE) break;
+  }
+  return out;
+}
+
 // --------------------------------------------------------------- events
 
 interface ReleaseEvent {
@@ -328,8 +387,12 @@ interface Alert {
   title: string;
   slug: string | null;
   backdrop_url: string | null;
-  list: List;
+  // null for a title that comes from a liked person or studio and is on
+  // none of the person's lists.
+  list: List | null;
   service: string | null; // streaming only: the service's name
+  // A title from liked people or studios: who is behind it.
+  via?: Via[];
 }
 
 function alertKey(a: { user_id: string; media: string; item_id: string; event: string }): string {
@@ -350,10 +413,49 @@ function headline(a: Alert, today: string): string {
 // Which list it is on, said the way the rest of the site says it.
 function whose(a: Alert): string {
   if (a.list === 'liked') return a.media === 'tv' ? 'You liked this series.' : 'You liked it.';
-  return 'It’s on your watchlist.';
+  if (a.list === 'watchlist') return 'It’s on your watchlist.';
+  return '';
+}
+
+// "Emma Stone", "Emma Stone and Mark Ruffalo", "A, B, C and 2 more".
+function joinNames(names: string[], max = 3): string {
+  const shown = names.slice(0, max);
+  const rest = names.length - shown.length;
+  if (shown.length === 0) return '';
+  if (rest > 0) return `${shown.join(', ')} and ${rest} more`;
+  if (shown.length === 1) return shown[0];
+  return `${shown.slice(0, -1).join(', ')} and ${shown[shown.length - 1]}`;
+}
+
+// Who is behind a title from liked people and studios.
+//   film:   "Directed by Greta Gerwig, with Margot Robbie, from A24."
+//   series: "A new series from HBO, with Pedro Pascal."
+// A series' director credits are per episode, so on a series a director,
+// like a creator or a studio, is named as who it is from rather than as
+// the one who directed it.
+function makers(a: Alert): string {
+  const via = a.via ?? [];
+  const names = (roles: Role[]) => joinNames(via.filter((v) => roles.includes(v.role)).map((v) => v.name));
+  const clauses: string[] = [];
+  if (a.media === 'tv') {
+    const from = names(['creator', 'director', 'studio']);
+    const cast = names(['cast']);
+    if (from) clauses.push(`from ${from}`);
+    if (cast) clauses.push(`with ${cast}`);
+    return `A new series ${clauses.join(', ')}.`;
+  }
+  const directors = names(['director']);
+  const cast = names(['cast']);
+  const studios = names(['studio']);
+  if (directors) clauses.push(`directed by ${directors}`);
+  if (cast) clauses.push(`with ${cast}`);
+  if (studios) clauses.push(`from ${studios}`);
+  const line = clauses.join(', ');
+  return `${line.charAt(0).toUpperCase()}${line.slice(1)}.`;
 }
 
 function body(a: Alert): string {
+  if (!a.list) return makers(a);
   if (a.media === 'tv' && a.season === 1) {
     return a.list === 'liked' ? 'A new series you liked.' : 'A new series on your watchlist.';
   }
@@ -391,10 +493,18 @@ const LIST_PAGE: Record<string, string> = {
 };
 
 // One list page when they all come from the same list, otherwise the
-// profile page, which shows all four.
+// profile page, which shows all four -- and the people and studios
+// someone likes, so their titles go there too.
 function listPage(alerts: Alert[]): string {
-  const pages = new Set(alerts.map((a) => LIST_PAGE[`${a.media}:${a.list}`]));
+  const pages = new Set(alerts.map((a) => (a.list ? LIST_PAGE[`${a.media}:${a.list}`] : '/profile')));
   return pages.size === 1 ? Array.from(pages)[0] : '/profile';
+}
+
+// The summary's heading, by where its titles come from.
+function releaseSummaryTitle(lists: Set<List | null>, n: number): string {
+  if (lists.has(null)) return lists.size === 1 ? `${n} new from people and studios you like` : `${n} new releases for you`;
+  if (lists.size > 1) return `${n} titles you saved are out`;
+  return lists.has('liked') ? `${n} titles you liked are out` : `${n} from your watchlist are out`;
 }
 
 interface Message {
@@ -436,12 +546,7 @@ function releaseMessages(items: ReleaseItem[], today: string): Message[] {
     {
       alerts: items.flatMap((i) => [i.alert, ...i.streaming]),
       payload: JSON.stringify({
-        title:
-          lists.size > 1
-            ? `${n} titles you saved are out`
-            : lists.has('liked')
-              ? `${n} titles you liked are out`
-              : `${n} from your watchlist are out`,
+        title: releaseSummaryTitle(lists, n),
         body: clip(names.join(', ')),
         url: listPage(releases),
         tag: `release-summary-${today}`,
@@ -553,11 +658,17 @@ async function main() {
 
   if (devices.size > 0) {
     const candidates = await fetchCandidates(addDays(today, -FILM_CHECK_DAYS));
+    const makerRows = await fetchMakerCandidates(addDays(today, -FILM_CHECK_DAYS));
 
-    // Each title is looked up once however many people saved it.
-    const titles = new Map<string, Candidate>();
+    // Each title is looked up once however many people saved it, or like
+    // someone behind it.
+    const titles = new Map<string, { media: 'movie' | 'tv'; tmdb_id: number }>();
     for (const c of candidates) titles.set(`${c.media}:${c.item_id}`, c);
-    console.log(`${candidates.length} watchlist entries, ${titles.size} titles to check.`);
+    for (const r of makerRows) titles.set(`${r.media}:${r.item_id}`, r);
+    console.log(
+      `${candidates.length} watchlist entries, ${makerRows.length} from liked people and studios, ` +
+        `${titles.size} titles to check.`,
+    );
 
     const eventsByTitle = new Map<string, ReleaseEvent[]>();
     await runWithConcurrency(Array.from(titles.entries()), CONCURRENCY, async ([key, c]) => {
@@ -587,6 +698,47 @@ async function main() {
         });
       }
     }
+
+    // Titles from liked people and studios. One the person has saved is
+    // left to its own alert above, which says which list it is on -- or,
+    // saved after it came out, needs none.
+    const saved = new Set(candidates.map((c) => `${c.user_id}|${c.media}:${c.item_id}`));
+    const makersByTitle = new Map<string, MakerRow[]>();
+    for (const r of makerRows) {
+      const key = `${r.user_id}|${r.media}:${r.item_id}`;
+      if (saved.has(key)) continue;
+      makersByTitle.set(key, [...(makersByTitle.get(key) ?? []), r]);
+    }
+    let fromMakers = 0;
+    for (const rows of Array.from(makersByTitle.values())) {
+      const r = rows[0];
+      for (const e of eventsByTitle.get(`${r.media}:${r.item_id}`) ?? []) {
+        // A new series, not a new season: see the note at the top.
+        if (r.media === 'tv' && e.season !== 1) continue;
+        // Only the people and studios liked before the day it came out.
+        const start = Date.parse(`${e.date}T00:00:00Z`);
+        const via: Via[] = rows
+          .filter((x) => new Date(x.liked_at).getTime() < start)
+          .map((x) => ({ name: x.via_name, role: x.via_role }));
+        if (via.length === 0) continue;
+        due.push({
+          kind: 'release',
+          user_id: r.user_id,
+          media: r.media,
+          item_id: r.item_id,
+          event: e.event,
+          event_date: e.date,
+          season: e.season,
+          title: r.title,
+          slug: r.slug,
+          backdrop_url: r.backdrop_url,
+          list: null,
+          service: null,
+          via,
+        });
+        fromMakers++;
+      }
+    }
     const releaseCount = due.length;
 
     // The database has already applied who, where and since when.
@@ -607,7 +759,10 @@ async function main() {
       });
     }
     dueCount = due.length;
-    console.log(`${due.length} alerts due: ${releaseCount} releases, ${due.length - releaseCount} streaming.`);
+    console.log(
+      `${due.length} alerts due: ${releaseCount} releases (${fromMakers} from liked people and studios), ` +
+        `${due.length - releaseCount} streaming.`,
+    );
 
     if (DRY_RUN) {
       const byUser = new Map<string, Alert[]>();
