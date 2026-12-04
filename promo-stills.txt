@@ -64,7 +64,7 @@ the-wolf-of-wall-street-2013 12
 brooklyn-2015 12
 the-curious-case-of-benjamin-button-2008 12
 the-prestige-2006 12
-the-silence-of-the-lambs-1991 12
+the-silence-of-the-lambs-1991 20
 # Films that feel like GTA 6: carousel
 spring-breakers-2013 20
 good-time-2017 20
@@ -88,3 +88,8 @@ the-nightmare-2015 12
 haxan-1922 12
 tickled-2016 12
 the-act-of-killing-2012 12
+# Films scientists use to make people feel things: carousel (The Silence of the Lambs is listed above, now with 20 frames)
+the-champ-1979 20
+when-harry-met-sally-1989 20
+the-shining-1980 20
+sea-of-love-1989 20
