@@ -79,3 +79,7 @@ backrooms-2026 12
 28-years-later-the-bone-temple-2026 12
 lee-cronin-s-the-mummy-2026 12
 hidden-figures-2016 12
+# Dunesday is no Barbenheimer: carousel (Oppenheimer is listed above)
+barbie-2023 20
+dune-part-two-2024 20
+avengers-endgame-2019 20
