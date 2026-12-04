@@ -98,3 +98,13 @@ gandhi-1982 16
 trainspotting-1996 16
 dead-poets-society-1989 16
 an-officer-and-a-gentleman-1982 16
+# Critics said yes, audiences said no: carousel (Hereditary is listed above)
+drive-2011 16
+it-comes-at-night-2017 16
+uncut-gems-2019 16
+mother-2017 16
+the-witch-2016 16
+killing-them-softly-2012 16
+men-2022 16
+midsommar-2019 16
+longlegs-2024 16
