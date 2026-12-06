@@ -108,3 +108,13 @@ killing-them-softly-2012 16
 men-2022 16
 midsommar-2019 16
 longlegs-2024 16
+# These films started as nightmares: carousel (The Shining is listed above)
+the-terminator-1984 16
+alien-1979 16
+it-follows-2015 16
+annihilation-2018 16
+pan-s-labyrinth-2006 16
+skinamarink-2023 16
+misery-1990 16
+frankenstein-2025 16
+a-nightmare-on-elm-street-1984 16
