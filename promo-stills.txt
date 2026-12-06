@@ -118,3 +118,14 @@ skinamarink-2023 16
 misery-1990 16
 frankenstein-2025 16
 a-nightmare-on-elm-street-1984 16
+# These films are secretly about war: carousel (Dune: Part Two is listed above)
+paddington-2014 16
+star-wars-1977 16
+the-hunger-games-2012 16
+the-lord-of-the-rings-the-two-towers-2002 16
+the-lord-of-the-rings-the-fellowship-of-the-ring-2001 12
+avatar-2009 16
+children-of-men-2006 16
+war-of-the-worlds-2005 16
+starship-troopers-1997 16
+godzilla-1954 16
