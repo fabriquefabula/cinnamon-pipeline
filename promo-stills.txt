@@ -147,7 +147,7 @@ the-tree-of-life-2011 16
 the-lighthouse-2019 16
 the-grand-budapest-hotel-2014 20
 dune-2021 24
-# Documentaries tenser than thrillers: carousel
+# Documentaries tenser than thrillers: carousel (The Dissident, Team Foxcatcher and Winter on Fire as replacements)
 last-breath-2019 16
 bus-174-2002 16
 the-cove-2009 16
@@ -158,6 +158,9 @@ take-care-of-maya-2023 16
 lover-stalker-killer-2024 16
 the-rescue-2021 16
 free-solo-2018 16
+the-dissident-2020 12
+team-foxcatcher-2016 12
+winter-on-fire-ukraine-s-fight-for-freedom-2015 12
 # Christmas films for people who hate Christmas films: carousel (Eyes Wide Shut is listed above)
 the-french-connection-1971 16
 l-a-confidential-1997 16
