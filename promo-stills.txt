@@ -147,3 +147,24 @@ the-tree-of-life-2011 16
 the-lighthouse-2019 16
 the-grand-budapest-hotel-2014 20
 dune-2021 24
+# Documentaries tenser than thrillers: carousel
+last-breath-2019 16
+bus-174-2002 16
+the-cove-2009 16
+touching-the-void-2003 16
+the-perfect-neighbor-2025 16
+the-deepest-breath-2023 16
+take-care-of-maya-2023 16
+lover-stalker-killer-2024 16
+the-rescue-2021 16
+free-solo-2018 16
+# Christmas films for people who hate Christmas films: carousel (Eyes Wide Shut is listed above)
+the-french-connection-1971 16
+l-a-confidential-1997 16
+filth-2013 16
+brazil-1985 16
+the-proposition-2005 16
+spencer-2021 16
+three-days-of-the-condor-1975 16
+batman-returns-1992 16
+die-hard-1988 16
