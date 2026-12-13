@@ -188,3 +188,10 @@ the-truman-show-1998 16
 gladiator-2000 12
 lord-of-the-flies-1990 12
 the-hunger-games-sunrise-on-the-reaping-2026 12
+# Early Adopter post: a cinema for the background (Cinema Paradiso, Empire of Light, The Fabelmans, The Purple Rose of Cairo, Goodbye, Dragon Inn, Matinee)
+cinema-paradiso-1988 20
+empire-of-light-2022 20
+the-fabelmans-2022 16
+the-purple-rose-of-cairo-1985 16
+goodbye-dragon-inn-2003 16
+matinee-1993 12
