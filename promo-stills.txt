@@ -174,3 +174,17 @@ spencer-2021 16
 three-days-of-the-condor-1975 16
 batman-returns-1992 16
 die-hard-1988 16
+# The Hunger Games didn't invent this: carousel (The Hunger Games is listed above; Gladiator and Lord of the Flies 1990 are backups)
+battle-royale-2000 16
+the-running-man-1987 16
+rollerball-1975 16
+death-race-2000-1975 16
+the-most-dangerous-game-1932 16
+series-7-2001 16
+the-10th-victim-1965 16
+spartacus-1960 16
+lord-of-the-flies-1963 16
+the-truman-show-1998 16
+gladiator-2000 12
+lord-of-the-flies-1990 12
+the-hunger-games-sunrise-on-the-reaping-2026 12
