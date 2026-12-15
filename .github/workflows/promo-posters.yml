@@ -6,7 +6,8 @@ name: Promo Posters
 #                          fixed poster size (w780)
 #   stills/<slug>-<n>.jpg  the films or series in promo-stills.txt: up to ten frames
 #                          each (or the number after the slug) at w1280,
-#                          frames without title text first
+#                          frames without title text first; a film that is
+#                          not on the site is listed as tmdb:<id> <name> [n]
 #
 # Nothing on the site or in main reads the branch: it holds only the
 # images and is replaced on every run.
@@ -105,17 +106,33 @@ jobs:
           # Stills. Frames with no title text on them come first (TMDB
           # stores those with no language), best voted first; frames with
           # English text only fill in when a film has too few clean ones.
+          # A line is "<slug> [n]" for a film or series on the site, or
+          # "tmdb:<id> <name> [n]" for a film that is not on the site; its
+          # frames are saved as stills/<name>-<n>.jpg.
           still_lines = lines_in('promo-stills.txt')
-          still_slugs = [parts[0] for parts in still_lines]
-          wanted = {parts[0]: int(parts[1]) if len(parts) > 1 else 10 for parts in still_lines}
+          by_id = {}
+          still_slugs = []
+          wanted = {}
+          for parts in still_lines:
+              if parts[0].startswith('tmdb:') and len(parts) > 1:
+                  name, rest = parts[1], parts[2:]
+                  by_id[name] = int(parts[0][len('tmdb:'):])
+              else:
+                  name, rest = parts[0], parts[1:]
+              still_slugs.append(name)
+              wanted[name] = int(rest[0]) if rest else 10
           # A slug is looked up among films first, then among series, and
           # the frames come from TMDB's film or TV images to match.
-          found = movies(still_slugs, 'slug,tmdb_id')
-          found_tv = movies([s for s in still_slugs if s not in found], 'slug,tmdb_id', 'tv_shows')
+          site_slugs = [s for s in still_slugs if s not in by_id]
+          found = movies(site_slugs, 'slug,tmdb_id')
+          found_tv = movies([s for s in site_slugs if s not in found], 'slug,tmdb_id', 'tv_shows')
           os.makedirs('out/stills', exist_ok=True)
           for slug in still_slugs:
-              kind = 'movie' if slug in found else 'tv'
-              tmdb_id = ((found if kind == 'movie' else found_tv).get(slug) or {}).get('tmdb_id')
+              if slug in by_id:
+                  kind, tmdb_id = 'movie', by_id[slug]
+              else:
+                  kind = 'movie' if slug in found else 'tv'
+                  tmdb_id = ((found if kind == 'movie' else found_tv).get(slug) or {}).get('tmdb_id')
               if not tmdb_id:
                   missing.append(slug)
                   continue
