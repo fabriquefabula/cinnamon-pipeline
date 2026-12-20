@@ -32,7 +32,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Download the posters and stills
@@ -46,6 +46,7 @@ jobs:
           import os
           import sys
           import urllib.request
+          from concurrent.futures import ThreadPoolExecutor
 
           UA = {'User-Agent': 'cinnamondb-promo/1 (+https://www.cinnamondb.com)'}
           base = os.environ['SUPABASE_URL'].rstrip('/')
@@ -88,6 +89,7 @@ jobs:
 
           saved = 0
           missing = []
+          jobs = []  # (url, path, label): downloaded together at the end, 16 at a time
 
           # Posters. The stored address is TMDB's w500; w780 is the largest
           # fixed size, sharp at any size a video draws.
@@ -99,9 +101,7 @@ jobs:
               if not url:
                   missing.append(slug)
                   continue
-              n = download(url.replace('/w500/', '/w780/'), 'out/posters/' + slug + '.jpg')
-              saved += 1
-              print('poster', slug, n, 'bytes')
+              jobs.append((url.replace('/w500/', '/w780/'), 'out/posters/' + slug + '.jpg', 'poster ' + slug))
 
           # Stills. Frames with no title text on them come first (TMDB
           # stores those with no language), best voted first; frames with
@@ -127,27 +127,51 @@ jobs:
           found = movies(site_slugs, 'slug,tmdb_id')
           found_tv = movies([s for s in site_slugs if s not in found], 'slug,tmdb_id', 'tv_shows')
           os.makedirs('out/stills', exist_ok=True)
-          for slug in still_slugs:
+
+
+          def still_jobs(slug):
               if slug in by_id:
                   kind, tmdb_id = 'movie', by_id[slug]
               else:
                   kind = 'movie' if slug in found else 'tv'
                   tmdb_id = ((found if kind == 'movie' else found_tv).get(slug) or {}).get('tmdb_id')
               if not tmdb_id:
-                  missing.append(slug)
-                  continue
+                  return None
               imgs = get_json('https://api.themoviedb.org/3/%s/%d/images?include_image_language=null,en' % (kind, tmdb_id), TM)
               backdrops = imgs.get('backdrops') or []
               picked = sorted(backdrops, key=lambda b: (b.get('iso_639_1') is not None,
                                                         -(b.get('vote_average') or 0),
                                                         -(b.get('vote_count') or 0)))[:wanted[slug]]
-              if not picked:
-                  missing.append(slug)
-                  continue
-              for i, b in enumerate(picked, 1):
-                  n = download('https://image.tmdb.org/t/p/w1280' + b['file_path'], 'out/stills/%s-%d.jpg' % (slug, i))
-                  saved += 1
-                  print('still', slug, i, b.get('iso_639_1'), b.get('vote_average'), n, 'bytes')
+              return [('https://image.tmdb.org/t/p/w1280' + b['file_path'], 'out/stills/%s-%d.jpg' % (slug, i),
+                       'still %s %d %s %s' % (slug, i, b.get('iso_639_1'), b.get('vote_average')))
+                      for i, b in enumerate(picked, 1)]
+
+
+          with ThreadPoolExecutor(16) as pool:
+              for slug, found_jobs in zip(still_slugs, pool.map(still_jobs, still_slugs)):
+                  if found_jobs:
+                      jobs.extend(found_jobs)
+                  else:
+                      missing.append(slug)
+
+
+          def fetch(job):
+              url, path, label = job
+              for attempt in range(3):
+                  try:
+                      return label, download(url, path)
+                  except Exception as e:
+                      error = e
+              return label, error
+
+
+          with ThreadPoolExecutor(16) as pool:
+              for label, n in pool.map(fetch, jobs):
+                  if isinstance(n, int):
+                      saved += 1
+                      print(label, n, 'bytes')
+                  else:
+                      print('::warning::' + label + ' failed: ' + str(n))
 
           if missing:
               print('::warning::nothing saved for ' + ', '.join(missing))
