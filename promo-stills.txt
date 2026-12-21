@@ -224,3 +224,5 @@ tmdb:399613 the-smiling-man-2015 12
 tmdb:890452 2am-the-smiling-man-2013 12
 tmdb:283834 tuck-me-in-2014 12
 tmdb:1591126 portrait-of-god-2022 12
+# Pinterest daily pin 21 Dec: Love Actually (the seed's frames)
+love-actually-2003 12
