@@ -240,3 +240,18 @@ apocalypse-now-1979 16
 the-matrix-1999 16
 prometheus-2012 16
 noah-2014 16
+# Carousel 04 (22 Dec, 21:00): Ten thrillers set in one place (candidates and backups)
+buried-2010 16
+fermat-s-room-2007 16
+locke-2014 16
+rear-window-1954 16
+the-guilty-2018 16
+fall-2022 16
+exam-2009 16
+panic-room-2002 16
+frozen-2010 16
+phone-booth-2003 16
+all-is-lost-2013 16
+the-wall-2017 16
+dial-m-for-murder-1954 16
+non-stop-2014 16
