@@ -226,3 +226,17 @@ tmdb:283834 tuck-me-in-2014 12
 tmdb:1591126 portrait-of-god-2022 12
 # Pinterest daily pin 21 Dec: Love Actually (the seed's frames)
 love-actually-2003 12
+# Carousel 03 (22 Dec, 17:00): Loved Dune? Watch these next (candidates and backups)
+the-abyss-1989 16
+fantastic-planet-1973 16
+princess-mononoke-1997 16
+shadow-2018 16
+children-of-men-2006 16
+akira-1988 16
+sunshine-2007 16
+ghost-in-the-shell-1995 16
+ne-zha-2-2025 16
+apocalypse-now-1979 16
+the-matrix-1999 16
+prometheus-2012 16
+noah-2014 16
