@@ -283,3 +283,19 @@ isle-of-dogs-2018 16
 
 # Pinterest daily pin 23 Dec: Harry Potter and the Philosopher's Stone (the seed's frames)
 harry-potter-and-the-philosopher-s-stone-2001 24
+
+# Carousel 07 (23 Dec, 21:00): Superhero films that aren't Marvel or DC (candidates and backups)
+minnal-murali-2021 16
+dredd-2012 16
+darkman-1990 16
+code-8-2019 16
+chronicle-2012 16
+super-2010 16
+hellboy-2004 16
+the-old-guard-2020 16
+psychokinesis-2018 16
+unbreakable-2000 16
+hancock-2008 16
+sky-high-2005 16
+the-rocketeer-1991 16
+shin-ultraman-2022 16
