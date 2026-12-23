@@ -182,3 +182,11 @@ dune-1984
 ender-s-game-2013
 final-fantasy-the-spirits-within-2001
 kingdom-of-the-planet-of-the-apes-2024
+
+# Pinterest daily pin 23 Dec: Harry Potter and the Philosopher's Stone's first six
+harry-potter-and-the-chamber-of-secrets-2002
+mary-and-the-witch-s-flower-2017
+percy-jackson-the-olympians-the-lightning-thief-2010
+the-wizard-of-oz-1939
+oz-the-great-and-powerful-2013
+harry-potter-and-the-prisoner-of-azkaban-2004
