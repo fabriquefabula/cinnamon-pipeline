@@ -315,3 +315,17 @@ an-honest-liar-2014 16
 the-lost-leonardo-2021 16
 sour-grapes-2016 16
 finders-keepers-2015 16
+
+# Carousel 09 (24 Dec, 21:00): What the world watches at Christmas (candidates and backups)
+tmdb:150067 from-all-of-us-to-all-of-you-1958 16
+trading-places-1983 16
+three-wishes-for-cinderella-1973 16
+the-snowman-1982 16
+little-lord-fauntleroy-1980 16
+santa-claus-is-a-stinker-1982 16
+sissi-1955 16
+cosy-dens-1999 16
+a-christmas-story-1983 16
+home-alone-1990 16
+christopher-s-christmas-mission-1975 16
+it-s-a-wonderful-life-1946 16
