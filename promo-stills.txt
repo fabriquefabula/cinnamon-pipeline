@@ -343,3 +343,16 @@ the-lodge-2020 16
 black-phone-2-2025 16
 ravenous-1999 16
 the-last-winter-2006 16
+
+# Carousel 11 (25 Dec, 21:00): Sci-fi films made for under $1 million (candidates and backups; Coherence is listed above)
+primer-2004 16
+dark-star-1974 16
+the-man-from-earth-2007 16
+beyond-the-infinite-two-minutes-2020 16
+monsters-2010 16
+the-vast-of-night-2019 16
+safety-not-guaranteed-2012 16
+thx-1138-1971 16
+another-earth-2011 16
+mad-max-1979 16
+the-brother-from-another-planet-1984 16
