@@ -329,3 +329,17 @@ a-christmas-story-1983 16
 home-alone-1990 16
 christopher-s-christmas-mission-1975 16
 it-s-a-wonderful-life-1946 16
+
+# Carousel 10 (25 Dec, 17:00): Horror films set in the snow (candidates and backups; The Shining and Let the Right One In are listed above)
+rare-exports-a-christmas-tale-2010 16
+30-days-of-night-2007 16
+pontypool-2009 16
+the-thing-1982 16
+cold-prey-2006 16
+wind-chill-2007 16
+krampus-2015 16
+the-wolf-of-snow-hollow-2020 16
+the-lodge-2020 16
+black-phone-2-2025 16
+ravenous-1999 16
+the-last-winter-2006 16
