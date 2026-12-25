@@ -205,3 +205,34 @@ the-social-reckoning-2026
 the-death-of-stalin-2017
 molly-s-game-2017
 casino-jack-2010
+
+# Taste card post, carousel 12 (26 Dec): the films on the example cards (Se7en, The Silence of the Lambs, Whiplash,
+# La La Land, Pride & Prejudice, The Notebook, Call Me by Your Name, Aftersun, Eternal Sunshine, Spirited Away,
+# Princess Mononoke, Interstellar, Arrival, Blade Runner 2049 and Her are listed above)
+mad-max-fury-road-2015
+baby-driver-2017
+guardians-of-the-galaxy-2014
+kung-fu-hustle-2004
+uncut-gems-2019
+sicario-2015
+nightcrawler-2014
+the-lobster-2015
+being-john-malkovich-1999
+poor-things-2023
+swiss-army-man-2016
+lost-in-translation-2003
+manchester-by-the-sea-2016
+life-of-pi-2012
+the-tree-of-life-2011
+paddington-2-2017
+the-grand-budapest-hotel-2014
+spider-man-into-the-spider-verse-2018
+ratatouille-2007
+american-psycho-2000
+saw-2004
+the-intouchables-2011
+hidden-figures-2016
+coda-2021
+the-pursuit-of-happyness-2006
+the-raid-2012
+drive-2011
