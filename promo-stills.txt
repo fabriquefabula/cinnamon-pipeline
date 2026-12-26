@@ -364,7 +364,7 @@ defendor-2009 16
 the-mask-of-zorro-1998 16
 griff-the-invisible-2011 16
 the-green-hornet-2011 16
-watchmen-2009 16
+watchmen-2009 32
 blankman-1994 16
 special-2006 16
 superheroes-2011 16
