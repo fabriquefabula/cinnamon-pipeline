@@ -373,3 +373,18 @@ mystery-men-1999 16
 
 # Pinterest daily pin 26 Dec: The Iron Giant (the seed's frames)
 the-iron-giant-1999 24
+
+# Carousel 14 (27 Dec, 17:00): More superhero films that aren't Marvel or DC, a request answer for Spawn (part 2 of carousel 07, films its commenters named; candidates and backups; Mystery Men is listed above)
+spawn-1997 16
+they-call-me-jeeg-2016 16
+teenage-mutant-ninja-turtles-1990 16
+the-meteor-man-1993 16
+jumper-2008 16
+tank-girl-1995 16
+the-mask-1994 16
+push-2009 16
+brightburn-2019 16
+the-crow-1994 16
+wanted-2008 16
+megamind-2010 16
+bloodshot-2020 16
