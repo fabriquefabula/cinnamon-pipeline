@@ -388,3 +388,9 @@ the-crow-1994 16
 wanted-2008 16
 megamind-2010 16
 bloodshot-2020 16
+
+# Pinterest daily pin 27 Dec: Feel-good movies (frames of the page's first films, for the pin's top frame)
+singin-in-the-rain-1952 24
+amelie-2001 16
+mary-poppins-1964 16
+paddington-2-2017 16
