@@ -435,13 +435,22 @@ rose-of-nevada-2026 16
 the-christophers-2026 16
 blue-heron-2026 16
 the-beloved-2026 16
-# carousel 18: documentaries that changed real life (28 Dec)
-the-thin-blue-line-1988 16
-virunga-2014 16
-dear-zachary-a-letter-to-a-son-about-his-father-2008 16
-bowling-for-columbine-2002 16
-paradise-lost-the-child-murders-at-robin-hood-hills-1996 16
-sharkwater-2006 16
-jesus-camp-2006 16
-blackfish-2013 16
-super-size-me-2004 16
+# carousel 18: movies that play with time (28 Dec)
+memento-2000 16
+back-to-the-future-1985 16
+palm-springs-2020 16
+run-lola-run-1998 16
+predestination-2014 16
+2001-a-space-odyssey-1968 16
+cleo-from-5-to-7-1962 16
+la-jetee-1962 16
+donnie-darko-2001 16
+edge-of-tomorrow-2014 16
+sliding-doors-1998 16
+rope-1948 16
+high-noon-1952 16
+before-sunset-2004 16
+timecrimes-2007 16
+twelve-monkeys-1995 16
+looper-2012 16
+source-code-2011 16
