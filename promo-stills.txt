@@ -471,3 +471,5 @@ joker-2019 16
 cast-away-2000 16
 once-upon-a-time-in-hollywood-2019 16
 the-great-gatsby-2013 24
+a-few-good-men-1992 24
+rocky-1976 24
