@@ -120,7 +120,7 @@ frankenstein-2025 16
 a-nightmare-on-elm-street-1984 16
 # These films are secretly about war: carousel (Dune: Part Two is listed above)
 paddington-2014 16
-star-wars-1977 40
+star-wars-1977 90
 the-hunger-games-2012 16
 the-lord-of-the-rings-the-two-towers-2002 16
 the-lord-of-the-rings-the-fellowship-of-the-ring-2001 12
@@ -471,7 +471,7 @@ joker-2019 16
 cast-away-2000 16
 once-upon-a-time-in-hollywood-2019 16
 the-great-gatsby-2013 24
-a-few-good-men-1992 24
+a-few-good-men-1992 60
 rocky-1976 24
 inglourious-basterds-2009 24
 good-will-hunting-1997 24
