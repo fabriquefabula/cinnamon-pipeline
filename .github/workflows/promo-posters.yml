@@ -45,6 +45,8 @@ jobs:
           import json
           import os
           import sys
+          import time
+          import urllib.error
           import urllib.request
           from concurrent.futures import ThreadPoolExecutor
 
@@ -67,8 +69,18 @@ jobs:
 
           def get_json(url, headers):
               req = urllib.request.Request(url, headers=headers)
-              with urllib.request.urlopen(req, timeout=60) as r:
-                  return json.load(r)
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req, timeout=60) as r:
+                          return json.load(r)
+                  except urllib.error.HTTPError as e:
+                      # A 4xx other than "too many requests" will not change.
+                      if attempt == 2 or (e.code < 500 and e.code != 429):
+                          raise
+                  except OSError:
+                      if attempt == 2:
+                          raise
+                  time.sleep(2 * (attempt + 1))
 
 
           def download(url, path):
@@ -137,7 +149,15 @@ jobs:
                   tmdb_id = ((found if kind == 'movie' else found_tv).get(slug) or {}).get('tmdb_id')
               if not tmdb_id:
                   return None
-              imgs = get_json('https://api.themoviedb.org/3/%s/%d/images?include_image_language=null,en' % (kind, tmdb_id), TM)
+              try:
+                  imgs = get_json('https://api.themoviedb.org/3/%s/%d/images?include_image_language=null,en' % (kind, tmdb_id), TM)
+              except urllib.error.HTTPError as e:
+                  # TMDB removes entries now and then. One gone title must
+                  # not stop the images of all the others.
+                  if e.code != 404:
+                      raise
+                  print('::warning::%s: TMDB has no %s %d any more' % (slug, kind, tmdb_id))
+                  return None
               backdrops = imgs.get('backdrops') or []
               picked = sorted(backdrops, key=lambda b: (b.get('iso_639_1') is not None,
                                                         -(b.get('vote_average') or 0),
