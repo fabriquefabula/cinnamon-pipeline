@@ -473,3 +473,11 @@ once-upon-a-time-in-hollywood-2019 16
 the-great-gatsby-2013 24
 a-few-good-men-1992 24
 rocky-1976 24
+inglourious-basterds-2009 24
+good-will-hunting-1997 24
+the-big-lebowski-1998 24
+ferris-bueller-s-day-off-1986 24
+anchorman-the-legend-of-ron-burgundy-2004 24
+braveheart-1995 24
+the-princess-bride-1987 24
+step-brothers-2008 24
