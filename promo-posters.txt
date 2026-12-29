@@ -312,3 +312,7 @@ the-hunger-games-sunrise-on-the-reaping-2026
 backrooms-2026
 godzilla-minus-zero-2026
 you-can-see-everything-2026
+# Spirit animal post (29 Dec)
+django-unchained-2012
+inglourious-basterds-2009
+dune-2021
