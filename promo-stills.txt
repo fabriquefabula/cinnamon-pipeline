@@ -498,3 +498,19 @@ what-we-do-in-the-shadows-2019 8
 kill-bill-vol-1-2003 12
 django-unchained-2012 12
 sicario-2015 12
+# Journey carousel (29 Dec), look C: film frames behind the text
+field-of-dreams-1989 16
+be-kind-rewind-2008 16
+inside-out-2015 16
+high-fidelity-2000 16
+# B-movie carousel (29 Dec): terrible films, one of a kind
+dr-alien-1989 16
+death-bed-the-bed-that-eats-1977 16
+the-eye-creatures-1967 16
+after-last-season-2009 16
+tobor-the-great-1954 16
+thankskilling-3-2012 16
+monster-a-go-go-1965 16
+it-conquered-the-world-1956 16
+cat-women-of-the-moon-1953 16
+beginning-of-the-end-1957 16
