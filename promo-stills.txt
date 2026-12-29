@@ -494,3 +494,7 @@ twin-peaks-1990 8
 russian-doll-2019 8
 severance-2022 8
 what-we-do-in-the-shadows-2019 8
+# Spirit animal post (29 Dec): frames for films whose posters show guns, blood or a Nazi emblem
+kill-bill-vol-1-2003 12
+django-unchained-2012 12
+sicario-2015 12
