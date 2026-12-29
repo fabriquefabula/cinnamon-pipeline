@@ -492,7 +492,7 @@ brooklyn-nine-nine-2013 8
 ted-lasso-2020 8
 twin-peaks-1990 8
 russian-doll-2019 8
-severance-2022 8
+severed-2022 8
 what-we-do-in-the-shadows-2019 8
 # Spirit animal post (29 Dec): frames for films whose posters show guns, blood or a Nazi emblem
 kill-bill-vol-1-2003 12
@@ -514,3 +514,6 @@ monster-a-go-go-1965 16
 it-conquered-the-world-1956 16
 cat-women-of-the-moon-1953 16
 beginning-of-the-end-1957 16
+
+# Pinterest daily pin 29 Dec: Corpse Bride (frames for the pin's top frame)
+corpse-bride-2005 24
