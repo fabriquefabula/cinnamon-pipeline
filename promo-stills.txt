@@ -517,6 +517,8 @@ beginning-of-the-end-1957 16
 
 # Pinterest daily pin 29 Dec: Corpse Bride (frames for the pin's top frame)
 corpse-bride-2005 24
+# Pinterest daily pin 30 Dec: Eternal Sunshine of the Spotless Mind (frames for the pin's top frame)
+eternal-sunshine-of-the-spotless-mind-2004 24
 # New Year's pick (30 Dec, 23:00): the owner's 20 films; Fight Club, Whiplash, It's a Wonderful Life, Cinema Paradiso, The Truman Show and The Shawshank Redemption are already above
 groundhog-day-1993 16
 the-godfather-part-ii-1974 16
