@@ -18,7 +18,7 @@
 //
 // Scope: titles a visitor can actually reach, plus anything any user has
 // saved, so an obscure film someone put on their watchlist still shows
-// availability. About 17,500 of the 78,000 in the catalogue.
+// availability. About 37,000 of the 78,000 in the catalogue.
 // Availability churns constantly, so a daily call for a title nobody can
 // find is pure waste.
 //
@@ -40,7 +40,11 @@ const SUPABASE_SERVICE_ROLE_KEY = requireEnv('SUPABASE_SERVICE_ROLE_KEY');
 //
 // So: whenever a surface is given a lower floor than these, this is the
 // other half of that change.
-const MOVIE_VOTE_FLOOR = 300;
+//
+// Films came down from 300 to 50 on 30 December 2026, when each streaming
+// service got a page with its whole catalogue. At 300 those pages held the
+// famous films only: seven documentaries in eight were missing.
+const MOVIE_VOTE_FLOOR = 50;
 const TV_VOTE_FLOOR = 50;
 
 const CONCURRENCY = 20; // same as the other TMDB jobs

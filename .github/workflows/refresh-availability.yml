@@ -17,9 +17,9 @@ on:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    # Generous: ~17,500 TMDB calls at 20 concurrent. Well inside this,
-    # but a slow TMDB day should not kill a run most of the way through.
-    timeout-minutes: 60
+    # Generous: ~37,000 TMDB calls at 20 concurrent, about half an hour.
+    # A slow TMDB day should not kill a run most of the way through.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
