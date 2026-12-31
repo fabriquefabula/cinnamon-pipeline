@@ -547,3 +547,14 @@ coda-2021 16
 heat-1995 16
 cape-fear-1991 16
 city-of-angels-1998 16
+# Movie quotes everyone gets wrong (31 Dec, 23:00): The Matrix and Field of Dreams are already above; The Graduate and Network as reserves
+the-empire-strikes-back-1980 16
+snow-white-and-the-seven-dwarfs-1938 16
+jaws-1975 16
+forrest-gump-1994 16
+casablanca-1943 16
+dirty-harry-1971 16
+wall-street-1987 16
+star-trek-iv-the-voyage-home-1986 16
+the-graduate-1967 16
+network-1976 16
