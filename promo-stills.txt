@@ -571,3 +571,15 @@ quest-for-camelot-1998 24
 the-land-before-time-1988 24
 thumbelina-1994 24
 the-last-unicorn-1982 24
+# Twin films: same idea, same year (1 Jan, 23:00): 5 pairs, 24 frames each (blockbuster backdrops are often key art; The Prestige is listed above with 24); Mission to Mars and Red Planet as a reserve pair
+deep-impact-1998 24
+armageddon-1998 24
+antz-1998 24
+a-bug-s-life-1998 24
+the-illusionist-2006 24
+dante-s-peak-1997 24
+volcano-1997 24
+olympus-has-fallen-2013 24
+white-house-down-2013 24
+mission-to-mars-2000 16
+red-planet-2000 16
