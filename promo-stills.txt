@@ -558,3 +558,16 @@ wall-street-1987 16
 star-trek-iv-the-voyage-home-1986 16
 the-graduate-1967 16
 network-1976 16
+# Nostalgic animated movies for late-80s and 90s kids (1 Jan, 21:00): 10 films, 24 frames each (animation backdrops are often key art); Thumbelina and The Last Unicorn as reserves
+the-brave-little-toaster-1987 24
+balto-1995 24
+tom-and-jerry-the-movie-1992 24
+ferngully-the-last-rainforest-1992 24
+all-dogs-go-to-heaven-1989 24
+the-secret-of-nimh-1982 24
+an-american-tail-fievel-goes-west-1991 24
+the-swan-princess-1994 24
+quest-for-camelot-1998 24
+the-land-before-time-1988 24
+thumbelina-1994 24
+the-last-unicorn-1982 24
