@@ -594,3 +594,5 @@ the-emperor-s-new-groove-2000 24
 the-lion-king-1994 24
 up-2009 16
 monsters-inc-2001 16
+# Pinterest daily pin 2 Jan: Bohemian Rhapsody, 24 frames to find a real one from before the last act (Live Aid)
+bohemian-rhapsody-2018 24
