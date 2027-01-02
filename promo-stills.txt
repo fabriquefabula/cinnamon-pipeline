@@ -173,7 +173,7 @@ the-proposition-2005 16
 spencer-2021 16
 three-days-of-the-condor-1975 16
 batman-returns-1992 16
-die-hard-1988 16
+die-hard-1988 24
 # The Hunger Games didn't invent this: carousel (The Hunger Games is listed above; Gladiator and Lord of the Flies 1990 are backups)
 battle-royale-2000 16
 the-running-man-1987 16
@@ -456,7 +456,7 @@ looper-2012 16
 source-code-2011 16
 # carousel 19: movie mistakes you can't unsee (28 Dec)
 titanic-1997 16
-pretty-woman-1990 16
+pretty-woman-1990 24
 pulp-fiction-1994 16
 jurassic-park-1993 16
 raiders-of-the-lost-ark-1981 16
@@ -583,3 +583,14 @@ olympus-has-fallen-2013 24
 white-house-down-2013 24
 mission-to-mars-2000 16
 red-planet-2000 16
+# Movies that started as something else (2 Jan, 21:00): 10 films, 24 frames each (blockbuster and animation backdrops are often key art; Die Hard and Pretty Woman raised from 16 to 24 in place); Up and Monsters, Inc. as reserves
+e-t-the-extra-terrestrial-1982 24
+frozen-2013 24
+toy-story-1995 24
+ghostbusters-1984 24
+zootopia-2016 24
+gremlins-1984 24
+the-emperor-s-new-groove-2000 24
+the-lion-king-1994 24
+up-2009 16
+monsters-inc-2001 16
